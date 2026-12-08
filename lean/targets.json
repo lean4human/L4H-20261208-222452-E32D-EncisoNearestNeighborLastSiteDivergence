@@ -24,6 +24,30 @@
           "value": "肯定回答意味着在作者给出的圆周几何解释中，半径 $2\\xi_N/\\pi$ 随格点数增加而无界增长，从而严格解决连续近似所提示的末端格点定性发散问题。"
         }
       },
+      "review": {
+        "boundary_cases": "The cyclic neighbors are distinct. Changing the finite lower length limit from three to five preserves the eventual proposition.",
+        "correspondence": {
+          "conclusion": "For every real bound B, a natural threshold works for every subsequent admissible length and every increasing solution, with final coordinate strictly greater than B.",
+          "correspondence": "The exact equation, cyclic boundaries, chamber and eventual quantifiers agree in the frozen manuscript, the bilingual publication and the exact formal target.",
+          "definitions": "Equations (6) and (10) give strictly increasing real coordinates and cyclic neighbors. Fin N indexes the coordinates from zero, and finRotate and its inverse give successor and predecessor modulo N.",
+          "hypotheses": "N is a natural chain length with N ≥ 3. Strict increase ensures all cyclic differences in Eq. (6) are nonzero.",
+          "reviewer": "site-review-j08ncr-I1S8rvGmhWveVLer2snWzkbnZKs9K4n7T6sI",
+          "scope": "Footnote 1 excludes N=3,4 from the subsequent discussion. Increasing the divergence threshold to at least five gives the equivalent tail assertion. The qualitative question is distinct from Eqs. (19)–(21) and the spectral and minimum questions.",
+          "source_statement": "Section 2, p. 9, immediately before Eq. (19), asks whether the position of the last spin tends to infinity as N tends to infinity."
+        },
+        "dependencies": "Mathlib.Basic.Real.Basic, Mathlib.Logic.Equiv.Fin.Rotate, and basic order and arithmetic on natural numbers.",
+        "domains": "Real configurations indexed by Fin N for natural chain lengths N ≥ 3 and real bounds B.",
+        "evidence": {
+          "audit_sha256": "3467f92f62d0f1cc98cf1096bba25d4bc135d50fad6f5bd70b155f7f93b52cef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e4e9523514b7af10eab9ac3f3f334939a4d363853c5060ea275688d06ac00b0"
+        },
+        "nonvacuity": "The maximum of the log ground-state weight in §2 gives the unique ordered solution of the site equations. The pinned TrureTuring theorem also gives existence for every N ≥ 3.",
+        "preparer": "site-publication-d5f732f49018103555be0233941a0c7fc7cc67e9",
+        "reviewer": "site-review-j08ncr-I1S8rvGmhWveVLer2snWzkbnZKs9K4n7T6sI",
+        "source_sha256": "fdced655ec1402ad7211be8e24de613c49763e7163600009cf6b2cbca8a1e835",
+        "target_digest": "ee30d55b817e99c1ea34745d20788bf9c9d9775ed36dd892861a574fe0146376"
+      },
       "source": {
         "authors": [
           "A. Enciso",
@@ -37,7 +61,7 @@
         "revision": "d5f732f49018103555be0233941a0c7fc7cc67e9",
         "sha256": "fdced655ec1402ad7211be8e24de613c49763e7163600009cf6b2cbca8a1e835"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ee30d55b817e99c1ea34745d20788bf9c9d9775ed36dd892861a574fe0146376"
     }
   }
