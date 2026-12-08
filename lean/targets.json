@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-222452-E32D-EncisoNearestNeighborLastSiteDivergence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $N\\ge 3$, the ordered site coordinates $\\xi_1<\\cdots<\\xi_N$ of the cyclic nearest-neighbor spin chain satisfy\n$$\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}},\\qquad i=1,\\ldots,N,$$\nwhere $\\xi_0=\\xi_N$ and $\\xi_{N+1}=\\xi_1$. Does $\\xi_N\\to+\\infty$ as $N\\to\\infty$? Precisely, for every $B\\in\\mathbb R$, must there exist $N_0\\in\\mathbb N$ such that for every $N\\ge\\max(3,N_0)$ and every increasing solution of this system, $\\xi_N>B$?",
+          "title": "Last-site divergence of the Enciso–Finkel–González-López–Rodríguez nearest-neighbor spin chain",
+          "value": "A positive answer establishes that the circle radius $2\\xi_N/\\pi$ in the authors’ geometric interpretation grows without bound as the number of sites increases. It rigorously resolves the qualitative endpoint question suggested by their continuum approximation."
+        },
+        "zh": {
+          "statement": "设整数 $N\\ge 3$，循环最近邻自旋链的有序格点坐标 $\\xi_1<\\cdots<\\xi_N$ 满足\n$$\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}},\\qquad i=1,\\ldots,N,$$\n其中 $\\xi_0=\\xi_N$、$\\xi_{N+1}=\\xi_1$。当 $N\\to\\infty$ 时，是否有 $\\xi_N\\to+\\infty$？精确地说，对任意 $B\\in\\mathbb R$，是否都存在 $N_0\\in\\mathbb N$，使得对所有 $N\\ge\\max(3,N_0)$ 以及该方程组的每个严格递增解，均有 $\\xi_N>B$？",
+          "title": "Enciso–Finkel–González-López–Rodríguez 最近邻自旋链的末端格点发散问题",
+          "value": "肯定回答意味着在作者给出的圆周几何解释中，半径 $2\\xi_N/\\pi$ 随格点数增加而无界增长，从而严格解决连续近似所提示的末端格点定性发散问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Enciso",
+          "F. Finkel",
+          "A. González-López",
+          "M. A. Rodríguez"
+        ],
+        "locator": "arXiv:0704.3046v1, §2, printed pp. 9–10, paragraph surrounding Eq. (19). Site equations (6), ordered chamber (10).",
+        "path": "README.md",
+        "prior_credit": "Enciso, Finkel, González-López and Rodríguez prove existence, uniqueness and reflection symmetry of the ordered site configuration in §2. They propose last-site divergence in the same section using the inverse-error-function approximation (19), with a caution about its accuracy at the endpoint. Their numerical comparison in Fig. 4 has 100–250 sites. The fixed TrureTuring revision contains a formal affirmative result for the qualitative divergence question.",
+        "revision": "d5f732f49018103555be0233941a0c7fc7cc67e9",
+        "sha256": "fdced655ec1402ad7211be8e24de613c49763e7163600009cf6b2cbca8a1e835"
+      },
+      "state": "preparing",
+      "target_digest": "ee30d55b817e99c1ea34745d20788bf9c9d9775ed36dd892861a574fe0146376"
+    }
+  }
 }
