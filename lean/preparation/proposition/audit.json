@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first and last site the indices wrap across the same edge.",
+      "clause": "site-equations",
+      "conclusion": "Both terms and the equation for the value at i are preserved.",
+      "definitions": "Eq. (6) adds the two real reciprocals with the same sign and subtraction order.",
+      "dependencies": "The real field and Mathlib.Logic.Equiv.Fin.Rotate.",
+      "hypotheses": "The chain is cyclic, with the predecessor and successor given by finRotate inverse and finRotate.",
+      "nonvacuity": "Each reciprocal is defined with nonzero denominator on the increasing chamber for N ≥ 3.",
+      "quantifiers": "The equation is imposed at every i : Fin N.",
+      "scope_and_credit": "arXiv:0704.3046v1, p. 3, Eq. (6) and the following identification of endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rotation and its inverse have no fixed points for these lengths.",
+      "clause": "ordered-cyclic-sites",
+      "conclusion": "The clause restricts the divergence question to the source configuration.",
+      "definitions": "StrictMono on Fin N expresses the chain-site chamber x₁ < … < xₙ.",
+      "dependencies": "StrictMono, Fin N, finRotate, and EncisoLastSite.Sites.",
+      "hypotheses": "Coordinates are real and 3 ≤ N.",
+      "nonvacuity": "Section 2 establishes existence and uniqueness for the lengths discussed. The pinned Lean result gives an increasing solution at every N ≥ 3.",
+      "quantifiers": "All ordered solutions are quantified at each admissible N.",
+      "scope_and_credit": "arXiv:0704.3046v1, p. 4, Eq. (10) and §2, pp. 5–6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=3,4 affect only the initial segment. The index proof is supplied by 3 ≤ N.",
+      "clause": "last-site-divergence",
+      "conclusion": "The final coordinate is strictly greater than B eventually, which expresses positive divergence.",
+      "definitions": "The source coordinate ξ_N is the value at zero-based index N−1.",
+      "dependencies": "The target uses only the site predicate, real order and finite indices. The complete proof separately imports the fixed TrureTuring result.",
+      "hypotheses": "The chamber and cyclic system are the sole configuration hypotheses.",
+      "nonvacuity": "The source solution is unique in its chamber. A pinned Lean existence witness is available for every N ≥ 3.",
+      "quantifiers": "For every B : ℝ, there is N₀ : ℕ with the same bound working for every N ≥ N₀, N ≥ 3 and every increasing site solution.",
+      "scope_and_credit": "A. Enciso, F. Finkel, A. González-López and M. A. Rodríguez, arXiv:0704.3046v1, §2, pp. 9–10, around Eq. (19).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e4e9523514b7af10eab9ac3f3f334939a4d363853c5060ea275688d06ac00b0",
+  "repository": "lean4human/L4H-20261208-222452-E32D-EncisoNearestNeighborLastSiteDivergence",
+  "reviewer_operation": "site-review-j08ncr-I1S8rvGmhWveVLer2snWzkbnZKs9K4n7T6sI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 PDF from 23 April 2007 gives the cyclic equations (6) on p. 3, the increasing chamber (10) on p. 4, and the explicit eventual last-site question on pp. 9–10 around Eq. (19). Its continuum estimate and Figure 4 provide heuristic and numerical support. The frozen README and the published bilingual texts preserve the real domain, cyclic endpoint identifications, strict chamber, and eventual bound. The exact Target.lean defines those same conditions, with source index N represented by N−1 and with the finite initial lengths immaterial to the limit. The authors and date match the fixed preprint. The other questions concern the potential minimum, integer-energy eigenspaces and levels, and level density. The supplied public and administrative catalogs and subsequent import queue identify only this entry for the divergence question.",
+  "source_digest": "fdced655ec1402ad7211be8e24de613c49763e7163600009cf6b2cbca8a1e835",
+  "target_id": "proposition"
+}
