@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}},\\qquad i=1,\\ldots,N,$$",
+      "id": "site-equations",
+      "lean_fragment": "∀ i, ξ i = 1 / (ξ i - ξ ((finRotate N).symm i)) +\n    1 / (ξ i - ξ ((finRotate N) i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $N\\ge 3$, the ordered site coordinates $\\xi_1<\\cdots<\\xi_N$ of the cyclic nearest-neighbor spin chain satisfy\n$$\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}},\\qquad i=1,\\ldots,N,$$\nwhere $\\xi_0=\\xi_N$ and $\\xi_{N+1}=\\xi_1$.",
+      "id": "ordered-cyclic-sites",
+      "lean_fragment": "StrictMono ξ → EncisoLastSite.Sites ξ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $B\\in\\mathbb R$, must there exist $N_0\\in\\mathbb N$ such that for every $N\\ge\\max(3,N_0)$ and every increasing solution of this system, $\\xi_N>B$?",
+      "id": "last-site-divergence",
+      "lean_fragment": "∀ B : ℝ, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ ξ : Fin N → ℝ, ∀ hN : 3 ≤ N,\n    StrictMono ξ → EncisoLastSite.Sites ξ → B < ξ ⟨N - 1, by omega⟩",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5f732f49018103555be0233941a0c7fc7cc67e9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target makes the eventual real bound precise for every increasing cyclic solution. The upstream proof uses reflection symmetry and an exact prefix identity to obtain a harmonic lower bound.",
+      "credit": "A. Enciso, F. Finkel, A. González-López and M. A. Rodríguez posed the question in arXiv:0704.3046v1, §2, pp. 9–10. The independent affirmative Lean proof comes from the fixed TrureTuring commit e1232e1d7d19b06c360ba2a2ced25cdf56be908e.",
+      "motivation": "The last site sets the circle radius in the authors’ geometric interpretation. Section 2 asks if this radius grows without bound as the chain length increases.",
+      "statement": "For each integer $N\\ge 3$, the ordered site coordinates $\\xi_1<\\cdots<\\xi_N$ of the cyclic nearest-neighbor spin chain satisfy\n$$\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}},\\qquad i=1,\\ldots,N,$$\nwhere $\\xi_0=\\xi_N$ and $\\xi_{N+1}=\\xi_1$. Does $\\xi_N\\to+\\infty$ as $N\\to\\infty$? Precisely, for every $B\\in\\mathbb R$, must there exist $N_0\\in\\mathbb N$ such that for every $N\\ge\\max(3,N_0)$ and every increasing solution of this system, $\\xi_N>B$?",
+      "title": "Last-site divergence of the Enciso–Finkel–González-López–Rodríguez nearest-neighbor spin chain"
+    },
+    "zh": {
+      "contribution": "冻结目标把最终超过任意实数界写成对每个严格递增循环解的命题。上游证明利用反射对称和精确的前缀和恒等式推出调和下界。",
+      "credit": "A. Enciso、F. Finkel、A. González-López 和 M. A. Rodríguez 于 arXiv:0704.3046v1 第 2 节第 9–10 页提出该问题。固定提交 e1232e1d7d19b06c360ba2a2ced25cdf56be908e 中的 TrureTuring 定理给出肯定的 Lean 证明。",
+      "motivation": "在原作者的几何解释中，末端格点坐标决定圆周半径。论文第 2 节询问该半径是否随链长无界增长。",
+      "statement": "设整数 $N\\ge 3$，循环最近邻自旋链的有序格点坐标 $\\xi_1<\\cdots<\\xi_N$ 满足\n$$\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}},\\qquad i=1,\\ldots,N,$$\n其中 $\\xi_0=\\xi_N$、$\\xi_{N+1}=\\xi_1$。当 $N\\to\\infty$ 时，是否有 $\\xi_N\\to+\\infty$？精确地说，对任意 $B\\in\\mathbb R$，是否都存在 $N_0\\in\\mathbb N$，使得对所有 $N\\ge\\max(3,N_0)$ 以及该方程组的每个严格递增解，均有 $\\xi_N>B$？",
+      "title": "Enciso–Finkel–González-López–Rodríguez 最近邻自旋链的末端格点发散问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-222452-E32D-EncisoNearestNeighborLastSiteDivergence",
+  "review_scope": {
+    "boundary_cases": "The cyclic neighbors are distinct. Changing the finite lower length limit from three to five preserves the eventual proposition.",
+    "correspondence": {
+      "conclusion": "For every real bound B, a natural threshold works for every subsequent admissible length and every increasing solution, with final coordinate strictly greater than B.",
+      "correspondence": "The exact equation, cyclic boundaries, chamber and eventual quantifiers agree in the frozen manuscript, the bilingual publication and the exact formal target.",
+      "definitions": "Equations (6) and (10) give strictly increasing real coordinates and cyclic neighbors. Fin N indexes the coordinates from zero, and finRotate and its inverse give successor and predecessor modulo N.",
+      "hypotheses": "N is a natural chain length with N ≥ 3. Strict increase ensures all cyclic differences in Eq. (6) are nonzero.",
+      "reviewer": "site-review-j08ncr-I1S8rvGmhWveVLer2snWzkbnZKs9K4n7T6sI",
+      "scope": "Footnote 1 excludes N=3,4 from the subsequent discussion. Increasing the divergence threshold to at least five gives the equivalent tail assertion. The qualitative question is distinct from Eqs. (19)–(21) and the spectral and minimum questions.",
+      "source_statement": "Section 2, p. 9, immediately before Eq. (19), asks whether the position of the last spin tends to infinity as N tends to infinity."
+    },
+    "dependencies": "Mathlib.Basic.Real.Basic, Mathlib.Logic.Equiv.Fin.Rotate, and basic order and arithmetic on natural numbers.",
+    "domains": "Real configurations indexed by Fin N for natural chain lengths N ≥ 3 and real bounds B.",
+    "nonvacuity": "The maximum of the log ground-state weight in §2 gives the unique ordered solution of the site equations. The pinned TrureTuring theorem also gives existence for every N ≥ 3.",
+    "preparer": "site-publication-d5f732f49018103555be0233941a0c7fc7cc67e9",
+    "reviewer": "site-review-j08ncr-I1S8rvGmhWveVLer2snWzkbnZKs9K4n7T6sI",
+    "source_sha256": "fdced655ec1402ad7211be8e24de613c49763e7163600009cf6b2cbca8a1e835",
+    "target_digest": "ee30d55b817e99c1ea34745d20788bf9c9d9775ed36dd892861a574fe0146376"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Enciso",
+      "F. Finkel",
+      "A. González-López",
+      "M. A. Rodríguez"
+    ],
+    "locator": "arXiv:0704.3046v1, §2, printed pp. 9–10, paragraph surrounding Eq. (19). Site equations (6), ordered chamber (10).",
+    "path": "README.md",
+    "prior_credit": "Enciso, Finkel, González-López and Rodríguez prove existence, uniqueness and reflection symmetry of the ordered site configuration in §2. They propose last-site divergence in the same section using the inverse-error-function approximation (19), with a caution about its accuracy at the endpoint. Their numerical comparison in Fig. 4 has 100–250 sites. The fixed TrureTuring revision contains a formal affirmative result for the qualitative divergence question.",
+    "revision": "d5f732f49018103555be0233941a0c7fc7cc67e9",
+    "sha256": "fdced655ec1402ad7211be8e24de613c49763e7163600009cf6b2cbca8a1e835"
+  },
+  "source_digest": "fdced655ec1402ad7211be8e24de613c49763e7163600009cf6b2cbca8a1e835",
+  "sources": {
+    "README.md": {
+      "sha256": "fdced655ec1402ad7211be8e24de613c49763e7163600009cf6b2cbca8a1e835"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Logic.Equiv.Fin.Rotate\n\n/-- Cyclic nearest-neighbor site equations (6), using zero-based indices. -/\ndef EncisoLastSite.Sites {N : ℕ} (ξ : Fin N → ℝ) : Prop :=\n  ∀ i, ξ i = 1 / (ξ i - ξ ((finRotate N).symm i)) +\n    1 / (ξ i - ξ ((finRotate N) i))\n\n/-- Enciso–Finkel–González-López–Rodríguez, arXiv:0704.3046v1, §2, pp. 9–10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ B : ℝ, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ ξ : Fin N → ℝ, ∀ hN : 3 ≤ N,\n    StrictMono ξ → EncisoLastSite.Sites ξ → B < ξ ⟨N - 1, by omega⟩\n",
+    "state": "preparing",
+    "target_digest": "ee30d55b817e99c1ea34745d20788bf9c9d9775ed36dd892861a574fe0146376"
+  },
+  "target_id": "proposition"
+}
